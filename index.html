@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galpones, tinglados y silos en La Pampa | Metalúrgica El Pampeano</title>
+<meta name="description" content="Fabricamos galpones, tinglados, silos y carros a medida en la Colonia Menonita de Guatraché, La Pampa. Entregas en todo el país y financiación en cheques.">
+<meta name="theme-color" content="#071e3d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galpones, tinglados y silos | Metalúrgica El Pampeano">
+<meta property="og:description" content="Estructuras a medida con calidad menonita. Entregas en todo el país y financiación en cheques propios.">
+<meta property="og:image" content="img/og.webp">
+<meta property="og:url" content=""><!-- PENDIENTE CLIENTE: URL final del sitio -->
+<link rel="icon" href="img/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Metalúrgica El Pampeano",
+  "description": "Fabricación de galpones, tinglados, silos y carros a medida.",
+  "image": "img/og.webp",
+  "telephone": "+54 9 2923 435042",
+  "email": "Metalurgicaelpampeano@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Colonia Menonita, Guatraché", "addressRegion": "La Pampa", "addressCountry": "AR" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "08:00", "closes": "12:00" }
+  ],
+  "sameAs": ["https://instagram.com/metalurgicaelpampeano"]
+}
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="Metalúrgica El Pampeano, inicio">
+    <img src="img/logo.webp" alt="Logo de Metalúrgica El Pampeano" width="46" height="46">
+    <span>El Pampeano</span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Principal">
+    <a href="#productos">Productos</a>
+    <a href="#obras">Obras</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#fabrica">La fábrica</a>
+  </nav>
+  <a class="btn btn--wa nav__cta" data-wa href="#">Escribinos</a>
+  <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="pill pill--glass reveal">📍 Colonia Menonita · Guatraché, La Pampa</p>
+      <h1 class="reveal">Galpones, tinglados y silos con <span class="hl">calidad menonita</span></h1>
+      <p class="hero__sub reveal">Fabricamos a medida y entregamos en todo el país. Estructuras resistentes, buena terminación y financiación en cheques propios.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--wa btn--lg" data-wa data-msg="¡Hola! Vi la web y quiero pedir un presupuesto." href="#">Pedí tu presupuesto</a>
+        <a class="btn btn--ghost btn--lg" href="#productos">Ver lo que fabricamos</a>
+      </div>
+      <ul class="hero__trust reveal">
+        <li>Diseño y fabricación a medida</li>
+        <li>Entregas en todo el país</li>
+        <li>Cheques a 0-30-60-90-120 días</li>
+      </ul>
+    </div>
+    <div class="hero__scene" aria-hidden="true">
+      <div class="scene" id="scene">
+        <div class="scene__shadow"></div>
+        <div class="silo3d" id="silo3d"></div>
+        <div class="float float--a"><b>150 Tn</b><span>silos aéreos</span></div>
+        <div class="float float--b"><b>20x50 m</b><span>galpones entregados</span></div>
+        <div class="float float--c"><b>0-120</b><span>días en cheques</span></div>
+      </div>
+      <p class="scene__hint">Arrastrá para girar el silo</p>
+    </div>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 C360,0 1080,0 1440,120 L1440,120 L0,120 Z" fill="#f4f8fd"/></svg>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section" id="productos">
+  <div class="wrap">
+    <p class="kicker reveal">Lo que fabricamos</p>
+    <h2 class="reveal">Todo a medida, listo para trabajar</h2>
+    <div class="chips reveal" id="filtros" role="tablist" aria-label="Filtrar productos"></div>
+  </div>
+  <div class="carousel">
+    <button class="car__btn car__btn--prev" id="prodPrev" aria-label="Anterior">‹</button>
+    <div class="car__track" id="prodTrack" tabindex="0" aria-label="Productos, deslizá para ver más"></div>
+    <button class="car__btn car__btn--next" id="prodNext" aria-label="Siguiente">›</button>
+  </div>
+  <p class="hintswipe">Deslizá para ver más →</p>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stats__grid">
+    <div class="stat reveal"><b data-count="150">0</b><span>Tn: silos aéreos de hasta 150 toneladas</span></div>
+    <div class="stat reveal"><b data-count="1000">0</b><span>m²: galpones de 20x50 m ya entregados</span></div>
+    <div class="stat reveal"><b data-count="120">0</b><span>días: financiación en cheques propios</span></div>
+  </div>
+</section>
+
+<!-- OBRAS -->
+<section class="section section--blue" id="obras">
+  <div class="wrap">
+    <p class="kicker kicker--light reveal">Obras entregadas</p>
+    <h2 class="reveal">Trabajos reales, en todo el país</h2>
+  </div>
+  <div class="obras" id="obrasTrack" tabindex="0" aria-label="Obras entregadas, deslizá para ver más"></div>
+  <div class="marquee" aria-label="Localidades donde entregamos">
+    <div class="marquee__row" id="marquee"></div>
+  </div>
+</section>
+
+<!-- COMO -->
+<section class="section" id="como">
+  <div class="wrap">
+    <p class="kicker reveal">Cómo trabajamos</p>
+    <h2 class="reveal">De tu idea a la obra, en 3 pasos</h2>
+    <ol class="steps">
+      <li class="step reveal"><span class="step__n">1</span><h3>Contanos qué necesitás</h3><p>Mandanos por WhatsApp las medidas, para qué lo vas a usar y dónde lo querés.</p></li>
+      <li class="step reveal"><span class="step__n">2</span><h3>Te pasamos el presupuesto</h3><p>Con precio y plazo claros. Financiamos con cheques propios de 0 a 120 días.</p></li>
+      <li class="step reveal"><span class="step__n">3</span><h3>Fabricamos y entregamos</h3><p>Lo hacemos en nuestra fábrica y lo llevamos e instalamos donde estés.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRESUPUESTO -->
+<section class="section section--navy" id="presupuesto">
+  <div class="wrap quote">
+    <div class="quote__text">
+      <p class="kicker kicker--light reveal">Presupuesto sin cargo</p>
+      <h2 class="reveal">Armá tu consulta en un minuto</h2>
+      <p class="reveal">Completá lo que sepas y lo mandamos por WhatsApp. Si todavía no tenés las medidas exactas, no pasa nada: lo definimos juntos.</p>
+    </div>
+    <form class="quote__form reveal" id="qForm" novalidate>
+      <label>¿Qué necesitás?
+        <select id="qTipo">
+          <option value="galpon">Galpón</option>
+          <option value="tinglado">Tinglado</option>
+          <option value="silo-aereo">Silo aéreo</option>
+          <option value="silo-auto">Silo autoconsumo</option>
+          <option value="carro">Carro (playo o jaulín)</option>
+          <option value="otro">Otra cosa</option>
+        </select>
+      </label>
+      <div class="row" data-for="galpon tinglado">
+        <label>Ancho (m)<input id="qAncho" type="number" min="1" inputmode="decimal" placeholder="15"></label>
+        <label>Largo (m)<input id="qLargo" type="number" min="1" inputmode="decimal" placeholder="30"></label>
+      </div>
+      <p class="area" id="qArea" data-for="galpon tinglado" aria-live="polite"></p>
+      <label data-for="silo-aereo silo-auto">Capacidad (toneladas)
+        <input id="qTn" type="number" min="1" inputmode="numeric" placeholder="60">
+      </label>
+      <label data-for="carro">Tipo de carro
+        <select id="qCarro"><option>Carro playo 2x5 m</option><option>Carro jaulín 2x4 m</option><option>Otra medida</option></select>
+      </label>
+      <label>Localidad de entrega<input id="qLoc" type="text" placeholder="Ej: Bolívar" autocomplete="address-level2"></label>
+      <label>Tu nombre<input id="qNombre" type="text" placeholder="Nombre" autocomplete="name"></label>
+      <button class="btn btn--wa btn--lg" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- FABRICA -->
+<section class="section" id="fabrica">
+  <div class="wrap fab">
+    <div class="fab__info">
+      <p class="kicker reveal">La fábrica</p>
+      <h2 class="reveal">Te esperamos en la Colonia Menonita</h2>
+      <p class="reveal" id="fDir"></p>
+      <p class="open reveal" id="abierto"></p>
+      <table class="hours reveal" id="horarios"><tbody></tbody></table>
+      <div class="fab__btns reveal">
+        <a class="btn btn--primary" id="fComo" target="_blank" rel="noopener" href="#">Cómo llegar</a>
+        <a class="btn btn--ghost-dark" id="fTel" href="#">Llamar</a>
+      </div>
+    </div>
+    <div class="fab__media reveal">
+      <img src="img/fabrica.webp" alt="Fábrica de Metalúrgica El Pampeano en la Colonia Menonita, Guatraché" width="1125" height="335" loading="lazy">
+      <iframe title="Mapa de la fábrica" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="fMapa"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <div class="footer__brand"><img src="img/logo.webp" alt="" width="56" height="56" loading="lazy"><b>Metalúrgica El Pampeano</b></div>
+      <p>Galpones, tinglados, silos y carros a medida. Calidad menonita.</p>
+    </div>
+    <div>
+      <b>Contacto</b>
+      <a id="fW1" data-wa href="#"></a>
+      <a id="fW2" target="_blank" rel="noopener" href="#"></a>
+      <a id="fMail" href="#"></a>
+      <a id="fIg" target="_blank" rel="noopener" href="#"></a>
+    </div>
+    <div>
+      <b>Secciones</b>
+      <a href="#productos">Productos</a><a href="#obras">Obras</a><a href="#presupuesto">Presupuesto</a><a href="#fabrica">La fábrica</a>
+    </div>
+  </div>
+  <p class="footer__credit">© <span id="year"></span> Metalúrgica El Pampeano · Web hecha por <a href="https://vigolowebstudio.com" target="_blank" rel="noopener">Vigolo Web Studio</a></p>
+</footer>
+
+<a class="wa-float" data-wa href="#" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.200 3 16 3zm0 23.600c-2 0-3.900-.6-5.600-1.600l-.4-.2-4 1 1.100-3.900-.3-.4C5.700 19.700 5.100 17.900 5.100 16 5.100 10 10 5.100 16 5.100S26.900 10 26.900 16 22 26.600 16 26.600zm6-7.900c-.3-.2-1.900-1-2.200-1.100-.3-.1-.5-.2-.7.200-.2.300-.8 1.100-1 1.300-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.3 1.400.5 1.900.7.8.3 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500.3-.8.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

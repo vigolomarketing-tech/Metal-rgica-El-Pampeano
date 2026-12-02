@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de administración | Metalúrgica El Pampeano</title>
+<link rel="icon" href="img/favicon.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071e3d;--blue:#0e74c9;--yellow:#f6c834;--bg:#f4f8fd;--wa:#1fb855}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#0c1b2e;line-height:1.5}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.01em}
+.top{background:var(--navy);color:#fff;padding:.8rem 4%;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.top img{width:40px;height:40px;border-radius:50%}
+.top h1{font-size:1.2rem;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.2rem;border-radius:999px;border:2px solid transparent;font:600 .95rem Outfit,sans-serif;cursor:pointer;text-decoration:none;background:var(--blue);color:#fff}
+.btn--ok{background:var(--wa)}.btn--ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.btn--line{background:#fff;color:var(--navy);border-color:#cfe0f2}.btn--del{background:#fff;color:#c0392b;border-color:#f0c4be}
+.btn--sm{min-height:40px;padding:.3rem .9rem}
+main{width:min(980px,92%);margin:1.5rem auto 4rem}
+.note{background:#fff8dc;border:1px solid #f0dc8a;border-radius:20px;padding:.9rem 1.2rem;margin-bottom:1.2rem;font-size:.92rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{border:2px solid #cfe0f2;background:#fff;border-radius:999px;min-height:44px;padding:.4rem 1.2rem;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.item{background:#fff;border-radius:28px;padding:1rem;margin-bottom:1rem;display:grid;grid-template-columns:150px 1fr;gap:1rem;box-shadow:0 10px 24px -18px rgba(7,30,61,.5)}
+.item.hidden{opacity:.55}
+.thumb{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#dbe8f6}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb label{position:absolute;inset:auto 6px 6px 6px;background:rgba(7,30,61,.85);color:#fff;text-align:center;border-radius:999px;padding:.3rem;font-size:.8rem;cursor:pointer;min-height:32px;display:grid;place-items:center}
+.thumb input{display:none}
+.fields{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.fields .full{grid-column:1/-1}
+.f label{display:block;font-weight:600;font-size:.82rem;margin-bottom:.15rem}
+.f input,.f textarea,.f select{width:100%;font:inherit;min-height:44px;padding:.5rem .8rem;border:2px solid #d5e3f2;border-radius:14px;background:#f8fbff}
+.f textarea{min-height:76px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--blue)}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.2rem}
+.chk{display:flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:500}
+.chk input{width:20px;height:20px}
+.login{width:min(420px,92%);margin:12vh auto;background:#fff;border-radius:36px;padding:2rem;box-shadow:0 30px 60px -30px rgba(7,30,61,.6);text-align:center}
+.login img{width:84px;margin:0 auto 1rem;border-radius:50%}
+.login .f{text-align:left;margin:1rem 0}
+.err{color:#c0392b;min-height:1.4em;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:999px;transition:.35s;z-index:30}
+.toast.show{transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media(max-width:640px){.item{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.thumb{max-width:260px}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <img src="img/logo.webp" alt="Logo de Metalúrgica El Pampeano">
+  <h1>Panel de administración</h1>
+  <p>Ingresá con tu clave para editar precios, textos y fotos de la web.</p>
+  <form id="loginForm" class="f">
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" style="width:100%" type="submit">Entrar</button>
+  </form>
+</section>
+
+<div id="panel" hidden>
+  <header class="top">
+    <img src="img/logo.webp" alt="">
+    <h1>Panel · El Pampeano</h1>
+    <a class="btn btn--ghost btn--sm" href="index.html" target="_blank">Ver la web</a>
+    <button class="btn btn--ok btn--sm" id="guardar">Guardar cambios</button>
+  </header>
+  <main>
+    <p class="note"><b>Versión de prueba:</b> los cambios se guardan en este navegador para que veas cómo funciona. En la web final se guardan en la nube y se ven al instante en cualquier celular o computadora.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="productos">Productos y precios</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="obras">Obras entregadas</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="contacto">Contacto</button>
+    </div>
+    <section id="t-productos"></section>
+    <section id="t-obras" hidden></section>
+    <section id="t-contacto" hidden></section>
+    <p style="margin-top:2rem"><button class="btn btn--del btn--sm" id="reset">Volver a los datos originales</button></p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
